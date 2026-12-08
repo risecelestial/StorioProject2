@@ -8,11 +8,33 @@
     <title>Alice in Wonderland</title>
     <link rel="stylesheet" href="style.css">
 
+    <style>
+        .story-controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+        }
+    </style>
 </head>
 <!-- <div id="overlay"></div> -->
 
 <body>
+<div class="story-controls">
 
+    <a href="Home.html">
+        <button type="button">Back Home</button>
+    </a>
+
+    <button type="button" id="reset-story" onclick="resetStory()">
+    Reset Story
+</button>
+
+    <a href="Welcome.html" id="logout-button">
+        <button type="button">Logout</button>
+    </a>
+
+</div>
     
     <section id="Chapter1">
 
@@ -74,5 +96,10 @@
     <script src = "script/camera.js"></script>
     <script src = "script/main.js"></script>
 
+    <script>
+    function resetStory() {
+        window.location.reload();
+    }
+</script>
     </body>
 </html>
