@@ -16,18 +16,19 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     min-height: 100vh;
-    background-color: #eeeeee;
 }
 
 /* ACCOUNT BUTTONS */
 #account-bar {
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
-    flex-direction: row;
     justify-content: flex-end;
     align-items: center;
-    gap: 12px;
-    padding: 10px 20px;
+    gap: 15px;
+    padding: 15px;
     box-sizing: border-box;
     background-color: #eeeeee;
     min-height: 55px;
@@ -52,13 +53,12 @@ body {
 
 /* MAIN HOMEPAGE */
 main {
-    position: relative;
+    position: static;
     display: block;
     width: 100%;
     margin: 0;
-    padding: 0 20px 50px;
+    padding: 0;
     box-sizing: border-box;
-    z-index: 5;
 }
 
 /* BIG STORIO TITLE */
@@ -71,7 +71,7 @@ main {
     padding: 20px 10px;
     box-sizing: border-box;
     background-color: #eeeeee;
-    z-index: 10;
+    z-index: 2;
 }
 
 .home-banner-platform {
@@ -95,20 +95,19 @@ main {
 }
 
 .storio-header h1 {
-    font-size: 35px;
-    line-height: 1.2;
+    font-size: 110px;
     font-weight: 900;
-    letter-spacing: 7px;
+    letter-spacing: 18px;
     color: #4b83e8;
     margin: 0;
+    text-shadow: 4px 5px 6px rgba(0, 0, 0, 0.2);
 }
 
 .storio-header p {
-    font-size: 18px;
+    font-size: 22px;
     color: #606060;
-    margin-top: 2px;
-    margin-bottom: 0;
-    letter-spacing: 3px;
+    margin-top: 5px;
+    letter-spacing: 4px;
 }
 #home h2 {
     margin-top: 0;
@@ -124,7 +123,7 @@ main {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 1;
+    z-index: 3;
     pointer-events: none;
     background-color: transparent;
 }
@@ -260,8 +259,6 @@ main {
         flex-wrap: wrap;
     }
 }
-</style>
-
 #story-list li.platform {
     flex-direction: row;
     text-align: left;
@@ -342,7 +339,10 @@ main {
 
 <body>
 
-   
+    <div id="account-bar">
+        <a href="Home.html" class="home-button">Home</a>
+        <a href="Welcome.html" id="logout-button">Log Out</a>
+    </div>
 
 <main style="padding-top: 80px;">
 
@@ -529,12 +529,6 @@ main {
     <button id="reset-scores" type="button">
         Reset Scores
     </button>
-
-    <a href="Home.html" class="home-button">Home</a>
-
-    <a href="Welcome.html" id="logout-button" class="logout-button">
-        Log Out
-    </a>
 </div>
 
         </section>
