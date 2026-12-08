@@ -1,7 +1,9 @@
 
 body {
     margin: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
 }
 
 :root {
@@ -32,7 +34,7 @@ p {
     top: 0;
     left: 0;
     background-color: transparent;
-    z-index: 3;
+    z-index: 1;
     pointer-events: none;
 }
 

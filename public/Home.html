@@ -9,15 +9,69 @@
     <title>Storio - Home</title>
 
     <link rel="stylesheet" href="style.css">
+<style>
+/* HOME PAGE LAYOUT */
+body {
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    background-color: #eeeeee;
+}
 
-    <style>
- .storio-header {
+/* ACCOUNT BUTTONS */
+#account-bar {
     position: relative;
-    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    box-sizing: border-box;
+    background-color: #eeeeee;
+    min-height: 55px;
+    z-index: 10000;
+}
+
+#account-bar a,
+.home-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #4b83e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#account-bar a:hover,
+.home-button:hover {
+    background-color: #3568c4;
+}
+
+/* MAIN HOMEPAGE */
+main {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 20px 50px;
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+/* BIG STORIO TITLE */
+.storio-header {
+    position: relative;
+    display: block;
+    width: 100%;
     text-align: center;
     margin: 0 auto 28px;
     padding: 20px 10px;
+    box-sizing: border-box;
     background-color: #eeeeee;
+    z-index: 10;
 }
 
 .home-banner-platform {
@@ -37,212 +91,260 @@
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
+
 }
 
 .storio-header h1 {
-    font-size: 110px;
+    font-size: 35px;
+    line-height: 1.2;
     font-weight: 900;
-    letter-spacing: 18px;
+    letter-spacing: 7px;
     color: #4b83e8;
     margin: 0;
-    text-shadow: 4px 5px 6px rgba(0, 0, 0, 0.2);
 }
 
 .storio-header p {
-    font-size: 22px;
+    font-size: 18px;
     color: #606060;
-    margin-top: 5px;
-    letter-spacing: 4px;
+    margin-top: 2px;
+    margin-bottom: 0;
+    letter-spacing: 3px;
+}
+#home h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
 }
 
-        #account-bar {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 15px;
-            padding: 15px;
-        }
+/* GAME */
+#game-container {
+    position: relative;
+}
 
-        #account-bar a,
-        .home-button {
-            display: inline-block;
-            padding: 10px 16px;
-            background-color: #4b83e8;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
+#game-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-color: transparent;
+}
 
-        #account-bar a:hover,
-        .home-button:hover {
-            background-color: #3568c4;
-        }
+/* SCORES */
+#score-section {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #eeeeee;
+    border-radius: 12px;
+}
 
-        #score-section {
-            position: relative;
-            margin-top: 30px;
-            padding: 25px;
-            background-color: #eeeeee;
-            border-radius: 12px;
-        }
+#score-section {
+    position: relative;
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #eeeeee;
+    border-radius: 12px;
+}
 
-        .home-stories-top-platform {
-            position: absolute;
-            top: 0;
-            left: 0;
-            display: block;
-            width: 100%;
-            max-width: none;
-            height: 6px;
-            margin: 0;
-            padding: 0;
-            background-color: #999999;
-            border-radius: 12px 12px 0 0;
-        }
+.home-stories-top-platform {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 6px;
+    margin: 0;
+    padding: 0;
+    background-color: #999999;
+    border-radius: 12px 12px 0 0;
+}
 
-        #story-list {
-            list-style: none;
-            padding: 0;
-        }
+#story-list {
+    list-style: none;
+    padding: 0;
+}
 
-        #story-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            padding: 14px;
-            margin: 10px 0;
-            background-color: white;
-            border-radius: 8px;
-        }
+#story-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    margin: 10px 0;
+    background-color: white;
+    border-radius: 8px;
+}
 
-        #story-list a {
-            color: #4b83e8;
-            font-weight: bold;
-            text-decoration: none;
-        }
+#story-list a {
+    color: #4b83e8;
+    font-weight: bold;
+    text-decoration: none;
+}
 
-        #story-list a:hover {
-            text-decoration: underline;
-        }
+#story-list a:hover {
+    text-decoration: underline;
+}
 
-        .story-score {
-            font-weight: bold;
-        }
+.story-score {
+    font-weight: bold;
+}
 
-        #total-score {
-            font-size: 1.3em;
-            font-weight: bold;
-            margin-top: 20px;
-        }
+#total-score {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-top: 20px;
+}
 
-        #reset-scores {
-            padding: 10px 16px;
-            border: none;
-            border-radius: 8px;
-            background-color: #ed6267;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
+#reset-scores {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ed6267;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        #reset-scores:hover {
-            background-color: #c94b50;
-        }
+#reset-scores:hover {
+    background-color: #c94b50;
+}
+/* BOTTOM BUTTONS */
+.bottom-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
 
-        .completed-mark {
-            color: green;
-            margin-left: 8px;
-        }
+.bottom-buttons .home-button,
+.bottom-buttons .logout-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #4b83e8;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        #story-list li.platform {
-            flex-direction: row;
-            text-align: left;
-        }
+.bottom-buttons .home-button:hover,
+.bottom-buttons .logout-button:hover {
+    background-color: #3568c4;
+}
+.completed-mark {
+    color: green;
+    margin-left: 8px;
+}
 
-        #game-container {
-            position: relative;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-evenly;
-            gap: clamp(1px, 0.5vw, 6px);
-            min-height: 44px;
-        }
+/* SMALL SCREENS */
+@media (max-width: 600px) {
+    .storio-header h1 {
+        font-size: 55px;
+        letter-spacing: 8px;
+    }
 
-        #home h2,
-        #gametest h2 {
-            margin: 12px 0;
-        }
+    .storio-header p {
+        font-size: 16px;
+    }
 
-        #home p {
-            margin: 10px 0;
-        }
+    main {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
 
-        #gametest {
-            margin-top: 64px;
-        }
+    #story-list li {
+        flex-wrap: wrap;
+    }
+}
+</style>
 
-        #controls h2 {
-            margin: 0 0 8px;
-        }
+#story-list li.platform {
+    flex-direction: row;
+    text-align: left;
+}
 
-        #controls {
-            margin-top: 64px;
-        }
+#game-container {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    gap: clamp(1px, 0.5vw, 6px);
+    min-height: 44px;
+}
 
-        #game-container > .platform {
-            position: relative;
-            flex: 0 1 auto;
-            width: auto;
-            max-width: none;
-            min-width: 0;
-            margin: 0;
-            padding: 0;
-        }
+#home h2,
+#gametest h2 {
+    margin: 12px 0;
+}
 
-        #game-container > .platform[data-player-start] p {
-            font-size: var(--pfontsize);
-        }
+#home p {
+    margin: 10px 0;
+}
 
-        #game-container > .platform p {
-            margin: 0;
-            padding: 0;
-            font-size: clamp(10px, 1.8vw, 15px);
-            line-height: 1.2;
-            white-space: nowrap;
-        }
+#gametest {
+    margin-top: 64px;
+}
 
-        .home-ladder-platform {
-            position: relative;
-            display: block;
-            width: max-content;
-            max-width: none;
-            margin: 0;
-            padding: 0;
-            line-height: 1.2;
-        }
+#controls h2 {
+    margin: 0 0 8px;
+}
 
-        .home-ladder-platform p {
-            margin: 0;
-            padding: 0;
-            white-space: nowrap;
-            text-decoration: underline;
-            text-decoration-thickness: 3px;
-            text-underline-offset: 4px;
-        }
-    </style>
+#controls {
+    margin-top: 64px;
+}
+
+#game-container > .platform {
+    position: relative;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#game-container > .platform[data-player-start] p {
+    font-size: var(--pfontsize);
+}
+
+#game-container > .platform p {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(10px, 1.8vw, 15px);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.home-ladder-platform {
+    position: relative;
+    display: block;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+.home-ladder-platform p {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ACCOUNT BUTTONS -->
-    <div id="account-bar">
-        <a href="Home.html" class="home-button">Home</a>
-        <a href="Welcome.html" id="logout-button">Log Out</a>
-    </div>
+   
 
-    <main style="padding-top: 80px;">
+<main style="padding-top: 80px;">
 
         <!-- BIG STORIO TITLE -->
         <header class="storio-header">
@@ -300,6 +402,7 @@
 
             </div>
         </section>
+
 
 
         <!-- CONTROLS -->
@@ -422,9 +525,17 @@
                 Total Score: <span id="total-score-value">0</span>
             </p>
 
-            <button id="reset-scores" type="button">
-                Reset Scores
-            </button>
+            <div class="bottom-buttons">
+    <button id="reset-scores" type="button">
+        Reset Scores
+    </button>
+
+    <a href="Home.html" class="home-button">Home</a>
+
+    <a href="Welcome.html" id="logout-button" class="logout-button">
+        Log Out
+    </a>
+</div>
 
         </section>
 
