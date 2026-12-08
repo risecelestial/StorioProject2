@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Little Mermaid - Storio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .story-level {
+            min-height: 3000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+            padding: 100px 30px;
+        }
+
+        .platform {
+            display: flex;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: fit-content;
+            max-width: 65%;
+            min-height: 55px;
+            padding: 8px 15px;
+            background: transparent;
+            border-bottom: 4px solid #36a6b5;
+            color: #171515;
+            font-size: 19px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .platform:nth-child(odd) {
+            align-self: flex-start;
+            margin-left: 10%;
+        }
+
+        .platform:nth-child(even) {
+            align-self: flex-end;
+            margin-right: 10%;
+        }
+
+        #game-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .story-controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="story-controls">
+
+        <a href="Home.html">
+            <button type="button">Back Home</button>
+        </a>
+
+        <button type="button" onclick="resetStory()">
+            Reset Story
+        </button>
+
+        <button type="button"
+            onclick="localStorage.removeItem('currentPlayer'); window.location.href='Welcome.html';">
+            Logout
+        </button>
+
+    </div>
+
+    <h1 style="text-align:center;">
+        The Little Mermaid
+    </h1>
+
+    <section id="Chapter1">
+
+        <div class="story-level">
+
+            <!-- Story is arranged backwards because
+                 the player starts on the last platform. -->
+
+            <div class="platform">
+                The sea became calm, and the mermaid's story was remembered forever.
+            </div>
+
+            <div class="platform">
+                The prince married the princess, and the mermaid watched from the sea.
+            </div>
+
+            <div class="platform">
+                The mermaid realized that the prince would never know the truth.
+            </div>
+
+            <div class="platform">
+                Her sisters appeared and offered her a way to return to the sea.
+            </div>
+
+            <div class="platform">
+                She could save herself, but she would have to hurt the prince.
+            </div>
+
+            <div class="platform">
+                The mermaid refused because she could not bring herself to hurt him.
+            </div>
+
+            <div class="platform">
+                As the sun began to rise, she made her final decision.
+            </div>
+
+            <div class="platform">
+                She jumped into the ocean and became part of the sea foam.
+            </div>
+
+            <div class="platform">
+                The prince searched for the mysterious girl who had saved him.
+            </div>
+
+            <div class="platform">
+                The mermaid reached the shore and found the prince.
+            </div>
+
+            <div class="platform">
+                The sea witch gave her a potion in exchange for her beautiful voice.
+            </div>
+
+            <div class="platform">
+                The mermaid decided to visit the sea witch to become human.
+            </div>
+
+            <div class="platform">
+                She dreamed of living on land and being with the prince.
+            </div>
+
+            <div class="platform">
+                One day, a terrible storm struck the prince's ship.
+            </div>
+
+            <div class="platform">
+                The mermaid rescued him and carried him safely to the shore.
+            </div>
+
+            <div class="platform">
+                She watched him from the water and fell in love.
+            </div>
+
+            <div class="platform">
+                The youngest mermaid became fascinated by the world above the sea.
+            </div>
+
+            <div class="platform" id="starting-platform">
+                Beneath the ocean, a young mermaid lived with her family.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="back-home">
+        <a href="Home.html"><strong>Back Home</strong></a>
+    </section>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script>
+        function resetStory() {
+            window.location.reload();
+        }
+    </script>
+
+    <script src="script/gameobjects.js"></script>
+    <script src="script/movement.js"></script>
+    <script src="script/player.js"></script>
+    <script src="script/camera.js"></script>
+    <script src="script/main.js"></script>
+
+</body>
+</html>

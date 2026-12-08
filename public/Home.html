@@ -3,77 +3,357 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Home</title>
+
+    <title>Storio - Home</title>
+
     <link rel="stylesheet" href="style.css">
 
+    <style>
+        #account-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        #account-bar a,
+        .home-button {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: #4b83e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        #account-bar a:hover,
+        .home-button:hover {
+            background-color: #3568c4;
+        }
+
+        #score-section {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #eeeeee;
+            border-radius: 12px;
+        }
+
+        #story-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        #story-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px;
+            margin: 10px 0;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        #story-list a {
+            color: #4b83e8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #story-list a:hover {
+            text-decoration: underline;
+        }
+
+        .story-score {
+            font-weight: bold;
+        }
+
+        #total-score {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #reset-scores {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ed6267;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #reset-scores:hover {
+            background-color: #c94b50;
+        }
+
+        .completed-mark {
+            color: green;
+            margin-left: 8px;
+        }
+
+        #game-container {
+            position: relative;
+        }
+    </style>
 </head>
-<!-- <div id="overlay"></div> -->
 
 <body>
 
+    <!-- ACCOUNT BUTTONS -->
+    <div id="account-bar">
+        <a href="Home.html" class="home-button">Home</a>
+        <a href="Welcome.html" id="logout-button">Log Out</a>
+    </div>
+
     <main>
+
+        <!-- WELCOME SECTION -->
         <section id="home">
             <h2>Welcome to the Storybook Playground</h2>
+
             <p>
-                This is a simple storybook platforming project. You can explore stories like Alice in Wonderland by moving your avatar through the story's platforms.
+                Welcome to Storio! Explore different stories by moving
+                your avatar through platforms, collecting points, and
+                completing story levels.
             </p>
         </section>
 
-         <section id="gametest">
+
+        <!-- GAME SECTION -->
+        <section id="gametest">
             <h2>Play the Game</h2>
 
             <div id="game-container">
+
                 <div class="platform">
                     <p>This is a platform! Don't fall off!</p>
                 </div>
+
+                <!-- Keep only ONE game canvas -->
                 <canvas id="game-canvas"></canvas>
+
             </div>
         </section>
 
+
+        <!-- CONTROLS -->
         <section id="controls">
             <h2>How to Play</h2>
-            <p>Keyboard: A / D or Left / Right: Move. W / Up / Space: Jump (hold for full height, tap for a shorter jump). Tap S / Down to drop one platform; hold to keep falling and release to land.</p>
-            <p>Walk through gray checkpoint text to save your spot; press R to return to it.</p>
-            <p>Dev reset: hold R and press P to clear this page's checkpoint and restart the level.</p>
-            <p>Mouse or touch: Hold the left / right sides to move, the top to jump, or the bottom to drop through platforms. Release to stop.</p>
-            <p>Click: Move through links</p>
-            <p>Backspace / Back: Return to previous page</p>
-            <a href="Tutorial.html"><strong>Tutorial Page</strong></a>
+
+            <p>
+                Keyboard: A / D or Left / Right: Move.
+                W / Up / Space: Jump.
+            </p>
+
+            <p>
+                Tap S / Down to drop one platform.
+                Hold to keep falling and release to land.
+            </p>
+
+            <p>
+                Walk through gray checkpoint text to save your spot.
+                Press R to return to it.
+            </p>
+
+            <p>
+                Dev reset: hold R and press P to clear this page's
+                checkpoint and restart the level.
+            </p>
+
+            <p>
+                Mouse or touch: Hold the left / right sides to move,
+                the top to jump, or the bottom to drop through platforms.
+            </p>
+
+            <p>Click: Move through links.</p>
+
+            <p>Backspace / Back: Return to the previous page.</p>
+
+            <a href="Tutorial.html">
+                <strong>Tutorial Page</strong>
+            </a>
         </section>
 
+
+        <!-- ABOUT SECTION -->
         <section id="about">
             <h2>About This Project</h2>
+
             <p>
-                This website is a small platforming project prototype. 
-                When complete, you'll be able to use your avatar to explore a variety of stories.
-                Currently, only Chapter One of our version of Alice in Wonderland is ready to explore. 
+                Storio is a storybook platforming project.
+                Players can explore different stories using an avatar,
+                jump between platforms, collect points, and complete
+                levels.
+            </p>
+
+            <p>
+                Explore Alice in Wonderland, Pinocchio, and
+                The Little Mermaid!
             </p>
         </section>
 
-        <section id="gamelist">
-            <a href="AliceInWonderland.html"><strong>Alice In Wonderland</strong></a>
-        <p><br></p>
-    </section>
+
+        <!-- MY STORIES AND SCORES -->
+        <section id="score-section">
+
+            <h2>My Stories</h2>
+
+            <p>
+                Select a story below to start playing.
+                Your scores and completed stories will appear here.
+            </p>
+
+            <ul id="story-list">
+
+                <li>
+                    <div>
+                        <a href="AliceInWonderland.html">
+                            Alice in Wonderland
+                        </a>
+                        <span id="alice-completed" class="completed-mark"></span>
+                    </div>
+
+                    <span class="story-score">
+                        Score: <span id="alice-score">0</span>
+                    </span>
+                </li>
+
+                <li>
+                    <div>
+                        <a href="Pinocchio.html">
+                            Pinocchio
+                        </a>
+                        <span id="pinocchio-completed" class="completed-mark"></span>
+                    </div>
+
+                    <span class="story-score">
+                        Score: <span id="pinocchio-score">0</span>
+                    </span>
+                </li>
+
+                <li>
+                    <div>
+                        <a href="LittleMermaid.html">
+                            The Little Mermaid
+                        </a>
+                        <span id="mermaid-completed" class="completed-mark"></span>
+                    </div>
+
+                    <span class="story-score">
+                        Score: <span id="mermaid-score">0</span>
+                    </span>
+                </li>
+
+            </ul>
+
+            <p id="total-score">
+                Total Score: <span id="total-score-value">0</span>
+            </p>
+
+            <button id="reset-scores" type="button">
+                Reset Scores
+            </button>
+
+        </section>
+
     </main>
 
 
-    
-    
-    
-    
-    
-    
-    <!-- IMPORTANT STUFF DOWN HERE -->
-    
-    <!-- <script src = "script/overlay.js"></script> -->
-    <canvas id = "game-canvas"></canvas>
-    <script src = "script/gameobjects.js"></script>
-    <script src = "script/movement.js"></script>
-    <script src = "script/player.js"></script>
-    <script src = "script/camera.js"></script>
-    <script src = "script/main.js"></script>
+    <!-- GAME SCRIPTS: KEEP THESE -->
+    <script src="script/gameobjects.js"></script>
+    <script src="script/movement.js"></script>
+    <script src="script/player.js"></script>
+    <script src="script/camera.js"></script>
+    <script src="script/main.js"></script>
+
+
+    <!-- SCORES AND COMPLETED STORIES -->
+    <script>
+        function getSavedScores() {
+            try {
+                return JSON.parse(
+                    localStorage.getItem("storio_scores")
+                ) || {};
+            } catch (error) {
+                return {};
+            }
+        }
+
+        function getCompletedStories() {
+            try {
+                return JSON.parse(
+                    localStorage.getItem("storio_completed")
+                ) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function updateStoryScores() {
+
+            const scores = getSavedScores();
+            const completed = getCompletedStories();
+
+            const aliceScore = Number(scores.alice || 0);
+            const pinocchioScore = Number(scores.pinocchio || 0);
+            const mermaidScore = Number(scores.mermaid || 0);
+
+            document.getElementById("alice-score").textContent =
+                aliceScore;
+
+            document.getElementById("pinocchio-score").textContent =
+                pinocchioScore;
+
+            document.getElementById("mermaid-score").textContent =
+                mermaidScore;
+
+            document.getElementById("total-score-value").textContent =
+                aliceScore + pinocchioScore + mermaidScore;
+
+            document.getElementById("alice-completed").textContent =
+                completed.includes("alice") ? "✓ Completed" : "";
+
+            document.getElementById("pinocchio-completed").textContent =
+                completed.includes("pinocchio") ? "✓ Completed" : "";
+
+            document.getElementById("mermaid-completed").textContent =
+                completed.includes("mermaid") ? "✓ Completed" : "";
+        }
+
+        document.getElementById("reset-scores").addEventListener(
+            "click",
+            function () {
+
+                const confirmReset = confirm(
+                    "Are you sure you want to reset all story scores and completed stories?"
+                );
+
+                if (confirmReset) {
+                    localStorage.removeItem("storio_scores");
+                    localStorage.removeItem("storio_completed");
+
+                    updateStoryScores();
+
+                    alert("Your story scores have been reset!");
+                }
+            }
+        );
+
+        document.getElementById("logout-button").addEventListener(
+            "click",
+            function () {
+                localStorage.removeItem("storio_user");
+            }
+        );
+
+        updateStoryScores();
+    </script>
 
 </body>
 </html>

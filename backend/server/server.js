@@ -1,10 +1,19 @@
 import express from "express";
 import { rows, run } from "./db.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
 
+// Get the current folder location
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Allow Express to read JSON data
 app.use(express.json());
 
+// Serve the Storio HTML, CSS, images, and JavaScript files
+app.use(express.static(path.resolve(__dirname, "../../public")));
 // --------------------------------
 // GET: LIST ALL PAGES
 // --------------------------------

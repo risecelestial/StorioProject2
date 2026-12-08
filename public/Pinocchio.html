@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinocchio - Storio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .story-level {
+            min-height: 3000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+            padding: 100px 30px;
+        }
+
+        .platform {
+            display: flex;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            width: fit-content;
+            max-width: 65%;
+            min-height: 55px;
+            padding: 8px 15px;
+            background: transparent;
+            border-bottom: 4px solid #b58a54;
+            color: #171515;
+            font-size: 19px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .platform:nth-child(odd) {
+            align-self: flex-start;
+            margin-left: 10%;
+        }
+
+        .platform:nth-child(even) {
+            align-self: flex-end;
+            margin-right: 10%;
+        }
+
+        #game-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .story-controls {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 10000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="story-controls">
+
+        <a href="Home.html">
+            <button type="button">Back Home</button>
+        </a>
+
+        <button type="button" onclick="resetStory()">
+            Reset Story
+        </button>
+
+        <button type="button"
+            onclick="localStorage.removeItem('currentPlayer'); window.location.href='Welcome.html';">
+            Logout
+        </button>
+
+    </div>
+
+    <h1 style="text-align:center;">
+        Pinocchio
+    </h1>
+
+    <section id="Chapter1">
+
+        <div class="story-level">
+
+            <!-- Story is arranged backwards because
+                 the player starts on the last platform. -->
+
+            <div class="platform">
+                Pinocchio became a real boy and lived happily with Geppetto.
+            </div>
+
+            <div class="platform">
+                The Blue Fairy rewarded Pinocchio for his bravery and kindness.
+            </div>
+
+            <div class="platform">
+                Pinocchio and Geppetto escaped from the whale and returned home.
+            </div>
+
+            <div class="platform">
+                Inside the whale, Pinocchio finally found his father.
+            </div>
+
+            <div class="platform">
+                Geppetto had gone looking for Pinocchio but was swallowed by a whale.
+            </div>
+
+            <div class="platform">
+                Pinocchio learned that his father was missing and decided to find him.
+            </div>
+
+            <div class="platform">
+                Pinocchio discovered that the island was a dangerous place.
+            </div>
+
+            <div class="platform">
+                The boys were turned into donkeys after spending too much time there.
+            </div>
+
+            <div class="platform">
+                Pinocchio traveled to Pleasure Island with other boys.
+            </div>
+
+            <div class="platform">
+                He met a boy who encouraged him to forget school and have fun.
+            </div>
+
+            <div class="platform">
+                Pinocchio returned to his adventures instead of going home.
+            </div>
+
+            <div class="platform">
+                The Fox and the Cat tricked him and stole his money.
+            </div>
+
+            <div class="platform">
+                Pinocchio was warned that his choices could lead him into trouble.
+            </div>
+
+            <div class="platform">
+                He met the Fox and the Cat, who promised to make him rich.
+            </div>
+
+            <div class="platform">
+                Pinocchio met a cricket who tried to teach him right from wrong.
+            </div>
+
+            <div class="platform">
+                The Blue Fairy warned him to be honest and responsible.
+            </div>
+
+            <div class="platform">
+                Geppetto made Pinocchio from a piece of magical wood.
+            </div>
+
+            <div class="platform" id="starting-platform">
+                Once upon a time, a kind woodcarver named Geppetto wished for a son.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="back-home">
+        <a href="Home.html"><strong>Back Home</strong></a>
+    </section>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script>
+        function resetStory() {
+            window.location.reload();
+        }
+    </script>
+
+    <script src="script/gameobjects.js"></script>
+    <script src="script/movement.js"></script>
+    <script src="script/player.js"></script>
+    <script src="script/camera.js"></script>
+    <script src="script/main.js"></script>
+
+</body>
+</html>
