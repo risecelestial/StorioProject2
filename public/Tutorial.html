@@ -7,17 +7,179 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Tutorial</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .tutorial-intro,
+        .tutorial-object-example,
+        .tutorial-decoration-example {
+            width: min(650px, calc(100% - 32px));
+            box-sizing: border-box;
+            margin: 28px auto;
+        }
+
+        .tutorial-intro {
+            text-align: center;
+        }
+
+        .tutorial-intro h1 {
+            margin-bottom: 8px;
+        }
+
+        .tutorial-intro p,
+        .tutorial-object-example p,
+        .tutorial-decoration-example p {
+            margin: 0;
+        }
+
+        .tutorial-object-example {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tutorial-object-example .wall,
+        .tutorial-object-example .obstacle {
+            flex: none;
+        }
+
+        .tutorial-object-example p {
+            flex: 1;
+            text-align: left;
+        }
+
+        .tutorial-object-example p.platform {
+            display: block;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .tutorial-decoration-example p.platform {
+            display: block;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .tutorial-top-platform {
+            width: min(320px, calc(100vw - 32px));
+            padding: 15px 20px;
+        }
+
+        .tutorial-object-example--left .wall,
+        .tutorial-object-example--left .obstacle {
+            margin-left: clamp(24px, 18vw, 100px);
+        }
+
+        .tutorial-object-example--reverse {
+            flex-direction: row-reverse;
+        }
+
+        .tutorial-decoration-example {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .tutorial-decoration-example pre {
+            margin: 0;
+            font: 20px/1.2 monospace;
+            white-space: pre;
+        }
+
+        .decoration--stars {
+            color: #b58400;
+        }
+
+        .decoration--clouds {
+            color: #637a91;
+        }
+
+        .decoration--tree {
+            color: #397447;
+        }
+
+        .tutorial-wall-corner {
+            display: flex;
+            flex: none;
+            align-items: flex-end;
+        }
+
+        .tutorial-bottom {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 250px;
+            align-items: stretch;
+            gap: 20px;
+            width: min(650px, calc(100% - 32px));
+            margin: 28px auto 0;
+        }
+
+        .tutorial-bottom-platforms {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tutorial-bottom-platforms .platform {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 10px 8px;
+        }
+
+        .tutorial-bottom-platforms .platform p {
+            margin: 0;
+            padding: 0;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .tutorial-bottom-decoration {
+            width: auto;
+            margin: 0;
+            justify-content: flex-end;
+        }
+
+        .tutorial-bottom-decoration p {
+            font-size: 14px;
+            line-height: 1.3;
+            padding: 0;
+        }
+
+        @media (max-width: 480px) {
+            .tutorial-bottom {
+                grid-template-columns: minmax(0, 1fr) 180px;
+                gap: 12px;
+            }
+        }
+    </style>
 
 </head>
-<!-- <div id="overlay"></div> -->
 
 <body>
 
     <section id="Platforms">
-        
+        <header class="tutorial-intro">
+            <h1>Tutorial: Game Objects</h1>
+            <p>Climb the platforms and try each object as you reach it.</p>
+        </header>
 
-    <div class="platform" style="width: 250px;">
-        <p>AH! The screen will eat you if you jump on me! Move right to fall back down!</p>
+        <div class="tutorial-decoration-example">
+            <pre class="decoration decoration--stars" aria-hidden="true">*       .       *
+    .       *       .
+  *       .       *</pre>
+            <p class="platform">Stars are decorations only. They are scenery and do not affect movement.</p>
+        </div>
+
+    <div class="platform tutorial-top-platform">
+        <p>AH! The screen will eat you if you jump any higher than the text! Move right to fall back down!</p>
     </div>
 
     <div class="platform" style="width: 300px;">
@@ -28,45 +190,93 @@
         <p>Climb me like a ladder!</p>
     </div>
 
+        <div class="tutorial-object-example tutorial-object-example--left">
+            <div class="obstacle" style="width: 38px; height: 38px;"></div>
+            <p>Obstacle: the red block is dangerous. Touching it sends you back to your checkpoint, or the level start if you have none.</p>
+        </div>
+
     <div class="platform" style="width: 300px;">
         <p>Me like platforms!</p>
     </div>
+
+        <div class="tutorial-object-example tutorial-object-example--left">
+            <div class="wall" style="width: 74px; height: 130px;"></div>
+            <p class="platform">Walls are solid on every side: you cannot walk or jump through them, but you can land on top.</p>
+        </div>
 
     <div class="platform" style="width: 300px;">
         <p>Go up and up and up!</p>
     </div>
 
+        <div class="tutorial-decoration-example">
+            <pre class="decoration decoration--clouds" aria-hidden="true">   .--.           .--.
+ .(    ).       .(    ).
+(___.__)__)   (__.____)</pre>
+            <p class="platform">Clouds are decorations too. You can move through them.</p>
+        </div>
+
     <div id="tutorial-checkpoint-1" class="checkpoint">
         Checkpoint: walk through to save
     </div>
 
-    <div class="platform" style="width: 400px; text-align: center;">
+    <div class="platform" style="width: min(400px, calc(100vw - 32px)); text-align: center;">
         <p>They're slightly longer from here on out!<br>Jump back down if you want to go back!</p>
     </div>
 
-    <div class="platform"">
+        <div class="tutorial-object-example tutorial-object-example--reverse">
+            <div class="tutorial-wall-corner">
+                <div class="wall" style="width: 130px; height: 42px;"></div>
+                <div class="wall" style="width: 42px; height: 130px;"></div>
+            </div>
+            <p class="platform">This short wall still blocks your path, but you can jump onto its top.</p>
+        </div>
+
+    <div class="platform">
         <p>Me like platforms!</p>
     </div>
 
-    <div class="platform"">
+    <div class="platform">
         <p>Me like platforms!</p>
     </div>
 
-    <div class="platform"">
+    <div class="platform">
         <p>Me like platforms!</p>
     </div>
 
-    <div class="platform"">
+    <div class="platform">
         <p>Me like platforms!</p>
     </div>
 
-    <div class="platform"">
+    <div class="platform">
         <p>Me like platforms!</p>
     </div>
 
     <div class="platform">
         <p>This is a platform!</p>
     </div>
+
+        <div class="tutorial-bottom">
+            <div class="tutorial-bottom-platforms">
+                <div class="platform">
+                    <p>One more step to the bottom!</p>
+                </div>
+                <div class="platform">
+                    <p>Bottom platform!</p>
+                </div>
+            </div>
+
+            <div class="tutorial-decoration-example tutorial-bottom-decoration">
+                <p>The tree marks the bottom of the course. Like the clouds and stars, it is decoration only.</p>
+                <pre class="decoration decoration--tree" aria-hidden="true">       /\
+      /  \
+     / /\ \
+    /      \
+   /________\
+       ||
+       ||</pre>
+            </div>
+        </div>
+
     <canvas id = "game-canvas"></canvas>
     </section>
 

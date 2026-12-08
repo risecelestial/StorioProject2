@@ -4,7 +4,20 @@ class Player {
         this.height = 50;
 
         const platforms = GameObjects.getPlatforms(canvas);
-        const startingPlatform = platforms[platforms.length - 1];
+        const startingPlatform = platforms.find(({ element }) =>
+            element.hasAttribute('data-player-start')
+        ) ?? platforms[platforms.length - 1];
+        const startingPositionTarget =
+            startingPlatform?.element.querySelector('[data-player-start-target]');
+        const startingPositionBounds =
+            startingPositionTarget?.getBoundingClientRect();
+        const startingX = startingPositionBounds?.width
+            ? startingPositionBounds.left + window.scrollX +
+                (startingPositionBounds.width - this.width) / 2
+            : startingPlatform
+                ? startingPlatform.x +
+                    (startingPlatform.width - this.width) / 2
+                : 100;
 
         this.vel = {
             x: 0,
@@ -13,15 +26,17 @@ class Player {
         };
 
         this.position = {
-            x: startingPlatform
-                ? startingPlatform.x + (startingPlatform.width - this.width) / 2
-                : 100,
+            x: startingX,
             y: startingPlatform
                 ? startingPlatform.y - this.height
                 : Math.max(
                     0,
                     document.documentElement.scrollHeight - this.height - 100
                 )
+        };
+        this.startPosition = {
+            x: this.position.x,
+            y: this.position.y
         };
 
         this.checkpointStorageKey =
@@ -163,16 +178,15 @@ class Player {
     }
 
     resetToCheckpoint() {
-        if (!this.savedCheckpoint) {
-            return;
-        }
+        const respawnPosition = this.savedCheckpoint ?? this.startPosition;
 
-        this.position.x = this.savedCheckpoint.x;
-        this.position.y = this.savedCheckpoint.y;
+        this.position.x = respawnPosition.x;
+        this.position.y = respawnPosition.y;
         this.vel.x = 0;
         this.vel.y = 0;
         this.onGround = false;
         this.platformToDropThrough = null;
+        this.updateBounds();
     }
 
     resetLevelForDevelopment() {
@@ -180,12 +194,82 @@ class Player {
         window.location.reload();
     }
 
+    updateBounds() {
+        this.bounds.bottomOfScreen = this.position.y + this.height;
+        this.bounds.leftOfScreen = this.position.x;
+        this.bounds.rightOfScreen = this.position.x + this.width;
+    }
+
+    resolveHorizontalWallCollisions(walls, previousX, previousY) {
+        const previousBottom = previousY + this.height;
+
+        for (const wall of walls) {
+            const wallRight = wall.x + wall.width;
+            const wallBottom = wall.y + wall.height;
+            const overlapsVertically =
+                previousY < wallBottom && previousBottom > wall.y;
+
+            if (!overlapsVertically) {
+                continue;
+            }
+
+            if (
+                this.vel.x > 0 &&
+                previousX + this.width <= wall.x &&
+                this.position.x + this.width > wall.x
+            ) {
+                this.position.x = wall.x - this.width;
+                this.vel.x = 0;
+            } else if (
+                this.vel.x < 0 &&
+                previousX >= wallRight &&
+                this.position.x < wallRight
+            ) {
+                this.position.x = wallRight;
+                this.vel.x = 0;
+            }
+        }
+    }
+
+    resolveVerticalWallCollisions(walls, previousY) {
+        const previousBottom = previousY + this.height;
+
+        for (const wall of walls) {
+            const wallBottom = wall.y + wall.height;
+            const overlapsHorizontally =
+                this.position.x + this.width > wall.x &&
+                this.position.x < wall.x + wall.width;
+
+            if (!overlapsHorizontally) {
+                continue;
+            }
+
+            if (
+                this.vel.y >= 0 &&
+                previousBottom <= wall.y &&
+                this.position.y + this.height >= wall.y
+            ) {
+                this.position.y = wall.y - this.height;
+                this.vel.y = 0;
+                this.onGround = true;
+            } else if (
+                this.vel.y < 0 &&
+                previousY >= wallBottom &&
+                this.position.y <= wallBottom
+            ) {
+                this.position.y = wallBottom;
+                this.vel.y = 0;
+            }
+        }
+    }
+
     update() {
-        const previousBottom = this.position.y + this.height;
+        const previousX = this.position.x;
+        const previousY = this.position.y;
+        const previousBottom = previousY + this.height;
 
         // Player movement
         this.position.x += this.vel.x;
-        this.position.y += this.vel.y;
 
         // Keep player within horizontal bounds
         this.position.x = Math.max(
@@ -193,11 +277,13 @@ class Player {
             Math.min(this.position.x, canvas.width - this.width)
         );
 
-        this.bounds.bottomOfScreen = this.position.y + this.height;
-        this.bounds.leftOfScreen = this.position.x;
-        this.bounds.rightOfScreen = this.position.x + this.width;
+        const walls = GameObjects.getWalls();
+        this.resolveHorizontalWallCollisions(walls, previousX, previousY);
 
+        this.position.y += this.vel.y;
         this.onGround = false;
+        this.resolveVerticalWallCollisions(walls, previousY);
+        this.updateBounds();
 
         // Get HTML platforms
         const platforms = GameObjects.getPlatforms(canvas);
@@ -232,6 +318,19 @@ class Player {
                 this.onGround = true;
 
                 this.bounds.bottomOfScreen = platform.y;
+            }
+        }
+
+        for (const obstacle of GameObjects.getObstacles()) {
+            const overlapsObstacle =
+                this.position.x + this.width > obstacle.x &&
+                this.position.x < obstacle.x + obstacle.width &&
+                this.position.y + this.height > obstacle.y &&
+                this.position.y < obstacle.y + obstacle.height;
+
+            if (overlapsObstacle) {
+                this.resetToCheckpoint();
+                return;
             }
         }
 

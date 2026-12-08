@@ -137,6 +137,7 @@ window.addEventListener('keydown', (event) => {
 
             if (player.onGround && !event.repeat && player.vel.y >= 0) {
                 player.vel.y = -jumpForce;
+                camera.startFollowing();
                 awardJumpPoints();
             }
             break;
@@ -146,6 +147,7 @@ window.addEventListener('keydown', (event) => {
             event.preventDefault();
             if (player.onGround && !event.repeat) {
                 player.dropThrough();
+                camera.startFollowing();
             }
             break;
 
@@ -154,24 +156,29 @@ window.addEventListener('keydown', (event) => {
             event.preventDefault();
             if (player.onGround && !event.repeat) {
                 player.dropThrough();
+                camera.startFollowing();
             }
             break;
 
         case 'a':
             keys.a.pressed = true;
+            camera.startFollowing();
             break;
 
         case 'arrowleft':
             event.preventDefault();
             keys.arrowLeft.pressed = true;
+            camera.startFollowing();
             break;
 
         case 'd':
             keys.d.pressed = true;
+            camera.startFollowing();
             break;
 
         case 'arrowright':
             keys.arrowRight.pressed = true;
+            camera.startFollowing();
             break;
 
         case 'r':
@@ -261,18 +268,22 @@ window.addEventListener('pointerdown', (event) => {
 
     if (ratioOfPageX < 0.3) {
         movingLeft = true;
+        camera.startFollowing();
     } else if (ratioOfPageX >= 0.7) {
         movingRight = true;
+        camera.startFollowing();
     }
 
     if (mousePosY <= 100 && player.onGround && player.vel.y >= 0) {
         pointerJumpHeld = true;
         player.vel.y = -jumpForce;
+        camera.startFollowing();
         awardJumpPoints();
     }
 
     if (mousePosY >= window.innerHeight - 100) {
         pointerDropHeld = true;
+        camera.startFollowing();
         event.preventDefault();
         if (player.onGround) {
             player.dropThrough();

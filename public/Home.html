@@ -13,11 +13,30 @@
     <style>
  .storio-header {
     position: relative;
-    z-index: 1000;
+    z-index: 2;
     text-align: center;
-    margin: 0 auto 60px;
-    padding: 25px 10px;
+    margin: 0 auto 28px;
+    padding: 20px 10px;
     background-color: #eeeeee;
+}
+
+.home-banner-platform {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 6px;
+    margin: 0;
+    padding: 0;
+    background-color: #999999;
+}
+
+.home-heading-platform {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
 }
 
 .storio-header h1 {
@@ -61,10 +80,25 @@
         }
 
         #score-section {
+            position: relative;
             margin-top: 30px;
             padding: 25px;
             background-color: #eeeeee;
             border-radius: 12px;
+        }
+
+        .home-stories-top-platform {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            max-width: none;
+            height: 6px;
+            margin: 0;
+            padding: 0;
+            background-color: #999999;
+            border-radius: 12px 12px 0 0;
         }
 
         #story-list {
@@ -122,8 +156,80 @@
             margin-left: 8px;
         }
 
+        #story-list li.platform {
+            flex-direction: row;
+            text-align: left;
+        }
+
         #game-container {
             position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-evenly;
+            gap: clamp(1px, 0.5vw, 6px);
+            min-height: 44px;
+        }
+
+        #home h2,
+        #gametest h2 {
+            margin: 12px 0;
+        }
+
+        #home p {
+            margin: 10px 0;
+        }
+
+        #gametest {
+            margin-top: 64px;
+        }
+
+        #controls h2 {
+            margin: 0 0 8px;
+        }
+
+        #controls {
+            margin-top: 64px;
+        }
+
+        #game-container > .platform {
+            position: relative;
+            flex: 0 1 auto;
+            width: auto;
+            max-width: none;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        #game-container > .platform[data-player-start] p {
+            font-size: var(--pfontsize);
+        }
+
+        #game-container > .platform p {
+            margin: 0;
+            padding: 0;
+            font-size: clamp(10px, 1.8vw, 15px);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .home-ladder-platform {
+            position: relative;
+            display: block;
+            width: max-content;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            line-height: 1.2;
+        }
+
+        .home-ladder-platform p {
+            margin: 0;
+            padding: 0;
+            white-space: nowrap;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
         }
     </style>
 </head>
@@ -136,21 +242,26 @@
         <a href="Welcome.html" id="logout-button">Log Out</a>
     </div>
 
-    <main style="padding-top: 380px;">
+    <main style="padding-top: 80px;">
 
         <!-- BIG STORIO TITLE -->
         <header class="storio-header">
             <h1>STORIO</h1>
             <p>Your Story. Your Adventure.</p>
+            <div class="platform platform--element-box home-banner-platform"></div>
         </header>
 
 
 
         <!-- WELCOME SECTION -->
         <section id="home">
-            <h2>Welcome to the Storybook Playground</h2>
+            <h2 class="home-heading-platform">Welcome to the Storybook Playground</h2>
 
-            <p>
+            <p class="home-platform-text">
+                Press W to begin! It jumps and brings the camera to you.
+            </p>
+
+            <p class="home-platform-text">
                 Welcome to Storio! Explore different stories by moving
                 your avatar through platforms, collecting points, and
                 completing story levels.
@@ -160,12 +271,28 @@
 
         <!-- GAME SECTION -->
         <section id="gametest">
-            <h2>Play the Game</h2>
+            <h2 class="home-heading-platform">Play the Game</h2>
 
             <div id="game-container">
 
-                <div class="platform">
-                    <p>This is a platform! Don't fall off!</p>
+                <div class="platform" data-player-start>
+                    <p>This is a platform! <span data-player-start-target>Don't fall off!</span></p>
+                </div>
+
+                <div class="platform home-ladder-platform">
+                    <p>STORIES</p>
+                </div>
+                <div class="platform home-ladder-platform">
+                    <p>ADVENTURE</p>
+                </div>
+                <div class="platform home-ladder-platform">
+                    <p>EXPLORE</p>
+                </div>
+                <div class="platform home-ladder-platform">
+                    <p>PLAY</p>
+                </div>
+                <div class="platform home-ladder-platform">
+                    <p>START HERE</p>
                 </div>
 
                 <!-- Keep only ONE game canvas -->
@@ -177,36 +304,41 @@
 
         <!-- CONTROLS -->
         <section id="controls">
-            <h2>How to Play</h2>
+            <h2 class="home-heading-platform">How to Play</h2>
 
-            <p>
+            <p class="home-platform-text">
                 Keyboard: A / D or Left / Right: Move.
-                W / Up / Space: Jump.
+                W / Up / Space: Jump; tap for a short jump or hold for a higher one.
             </p>
 
-            <p>
+            <p class="home-platform-text">
+                Scoring: Each successful jump in a story adds 5 points.
+                A lower score is better.
+            </p>
+
+            <p class="home-platform-text">
                 Tap S / Down to drop one platform.
                 Hold to keep falling and release to land.
             </p>
 
-            <p>
+            <p class="home-platform-text">
                 Walk through gray checkpoint text to save your spot.
-                Press R to return to it.
+                Press R to return to it, or to the level start if no checkpoint is active.
             </p>
 
-            <p>
+            <p class="home-platform-text">
                 Dev reset: hold R and press P to clear this page's
                 checkpoint and restart the level.
             </p>
 
-            <p>
+            <p class="home-platform-text">
                 Mouse or touch: Hold the left / right sides to move,
                 the top to jump, or the bottom to drop through platforms.
             </p>
 
-            <p>Click: Move through links.</p>
+            <p class="home-platform-text">Click: Move through links.</p>
 
-            <p>Backspace / Back: Return to the previous page.</p>
+            <p class="home-platform-text">Backspace / Back: Return to the previous page.</p>
 
             <a href="Tutorial.html">
                 <strong>Tutorial Page</strong>
@@ -216,16 +348,16 @@
 
         <!-- ABOUT SECTION -->
         <section id="about">
-            <h2>About This Project</h2>
+            <h2 class="home-heading-platform">About This Project</h2>
 
-            <p>
+            <p class="home-platform-text">
                 Storio is a storybook platforming project.
                 Players can explore different stories using an avatar,
                 jump between platforms, collect points, and complete
                 levels.
             </p>
 
-            <p>
+            <p class="home-platform-text">
                 Explore Alice in Wonderland, Pinocchio, and
                 The Little Mermaid!
             </p>
@@ -235,16 +367,17 @@
         <!-- MY STORIES AND SCORES -->
         <section id="score-section">
 
-            <h2>My Stories</h2>
+            <div class="platform platform--element-box home-stories-top-platform"></div>
+            <h2 class="home-heading-platform">My Stories</h2>
 
-            <p>
+            <p class="home-platform-text">
                 Select a story below to start playing.
                 Your scores and completed stories will appear here.
             </p>
 
             <ul id="story-list">
 
-                <li>
+                <li class="platform platform--element-box">
                     <div>
                         <a href="AliceInWonderland.html">
                             Alice in Wonderland
@@ -257,7 +390,7 @@
                     </span>
                 </li>
 
-                <li>
+                <li class="platform platform--element-box">
                     <div>
                         <a href="Pinocchio.html">
                             Pinocchio
@@ -270,7 +403,7 @@
                     </span>
                 </li>
 
-                <li>
+                <li class="platform platform--element-box">
                     <div>
                         <a href="LittleMermaid.html">
                             The Little Mermaid

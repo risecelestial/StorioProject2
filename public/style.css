@@ -79,6 +79,22 @@ p {
     color: red;
 }
 
+.wall,
+.obstacle {
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.wall {
+    border: 2px solid #555;
+    background-color: #aaa;
+}
+
+.obstacle {
+    border: 2px solid #900;
+    background-color: #e55;
+}
+
 #back-home {
     display: flex;
     justify-content: center;

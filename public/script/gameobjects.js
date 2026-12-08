@@ -1,10 +1,27 @@
 class GameObjects {
     static getPlatforms(canvas) {
-        return GameObjects.getTextElements('div.platform');
+        const elements = document.querySelectorAll(
+            '.platform, h2.home-heading-platform, .home-platform-text'
+        );
+
+        return Array.from(elements).flatMap(element => {
+            const bounds = element.classList.contains('platform--element-box')
+                ? GameObjects.getElementBounds(element)
+                : GameObjects.getTextBounds(element);
+            return bounds ? [{ element, ...bounds }] : [];
+        });
     }
 
     static getCheckpoints() {
         return GameObjects.getTextElements('div.checkpoint');
+    }
+
+    static getWalls() {
+        return GameObjects.getBoxElements('.wall');
+    }
+
+    static getObstacles() {
+        return GameObjects.getBoxElements('.obstacle');
     }
 
     static getTextElements(selector) {
@@ -14,6 +31,30 @@ class GameObjects {
             const bounds = GameObjects.getTextBounds(element);
             return bounds ? [{ element, ...bounds }] : [];
         });
+    }
+
+    static getBoxElements(selector) {
+        const elements = document.querySelectorAll(selector);
+
+        return Array.from(elements).flatMap(element => {
+            const bounds = GameObjects.getElementBounds(element);
+            return bounds ? [{ element, ...bounds }] : [];
+        });
+    }
+
+    static getElementBounds(element) {
+        const rect = element.getBoundingClientRect();
+
+        if (rect.width <= 0 || rect.height <= 0) {
+            return null;
+        }
+
+        return {
+            x: rect.left + window.scrollX,
+            y: rect.top + window.scrollY,
+            width: rect.width,
+            height: rect.height
+        };
     }
 
     static getTextBounds(element) {

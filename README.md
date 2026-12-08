@@ -30,7 +30,15 @@ A relational database has a fixed structure, so every page needs to fit the colu
 - Stories arranged from bottom of the page for upwards platforming. 
 
 ### Checkpoints
-Add a `<div class="checkpoint" id="...">...</div>` with a unique id to a game page. Walking through its text saves a fixed respawn point just above the textbox for that page in browser storage and turns the text red. Press R to return to it. For development, hold R and press P to clear that page's checkpoint and restart the level.
+Add a `<div class="checkpoint" id="...">...</div>` with a unique id to a game page. Walking through its text saves a fixed respawn point just above the textbox for that page in browser storage and turns the text red. Press R to return to it; if no checkpoint is active, R returns to the level start. For development, hold R and press P to clear that page's checkpoint and restart the level.
+
+### Game object classes
+- `.platform` marks one-way platforms; the player lands on their text and can drop through them.
+- `.wall` marks a solid element. Its full element box blocks horizontal movement and jumps from below; the player can land on top.
+- `.obstacle` marks a lethal element. Touching it returns the player to the active checkpoint, or the level start if no checkpoint is active.
+- `.decoration` labels visual content only; it does not affect collision or movement.
+
+Walls and obstacles use the element's bounding box, so set their size with content, CSS, or `width`/`height` when needed. The classes can be applied to text, images, or other HTML elements.
 
 ### Goals
 - Checkpoints so the user doesn’t accidentally fall to the bottom and have to reread the whole story. Perhaps using the nav feature of HTML. 
@@ -59,5 +67,5 @@ The site deploys automatically when changes are pushed to `main`. For the first 
 
 The project site will be available at `https://risecelestial.github.io/StorioProject2/`.
 
-GitHub Pages only hosts static files. The deployed catalog uses `public/pages.json`; the Express API and SQLite database are not deployed, so API/CRUD operations remain local unless the backend is hosted separately.
+GitHub Pages only hosts static files. The current workflow publishes `public/`, including the Welcome page and game pages; it does not deploy the Express API or SQLite database, so API/CRUD operations remain local unless the backend is hosted separately.
    

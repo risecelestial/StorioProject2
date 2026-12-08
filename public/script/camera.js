@@ -4,9 +4,22 @@ class Camera {
         this.player = player;
         this.y = 0;
         this.smoothing = 0.1;
+        this.followEnabled =
+            window.location.pathname.split('/').pop().toLowerCase() !==
+            'home.html';
+    }
+
+    startFollowing() {
+        this.followEnabled = true;
     }
 
     update() {
+        if (!this.followEnabled) {
+            this.y = 0;
+            window.scrollTo(0, 0);
+            return;
+        }
+
         // Keep the player near the center of the screen
         const targetY =
             this.player.position.y +
