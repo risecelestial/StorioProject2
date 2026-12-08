@@ -1,7 +1,8 @@
+
 body {
-     overflow: hidden;
-     margin: 0;
-    }
+    margin: 0;
+    overflow: hidden;
+}
 
 :root {
     --pcolor: #171515;
@@ -11,23 +12,40 @@ body {
     --platformcolor: #171515;
 }
 
-h1{
+h1 {
     font-size: 24px;
     color: var(--h1color);
 }
 
-p{
+p {
     font-size: var(--pfontsize);
     color: var(--pcolor);
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 15px;
+    padding-right: 15px;
+    line-height: 1.6;
 }
 
 #game-canvas {
-        position: fixed;
-        top: 0px;
-        left: 0px;
-        background-color: transparent;
-        z-index: 3;
-        pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: transparent;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.story-level {
+    min-height: 2000px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 50px;
+    padding: 100px 35px 80px;
+    box-sizing: border-box;
 }
 
 .platform {
@@ -35,10 +53,12 @@ p{
     position: relative;
     flex-direction: column;
     align-items: center;
-    /* LEAVING THIS OUT WORKS REALLY WELL FOR ALICE.HTML BUT LENGTHENS THE PLATFORMS OF ELSE... IDK WHY */
-    /* width: 200px; */
+
+    width: 100%;
+    max-width: 1000px;
     box-sizing: border-box;
-    max-width: 80%;
+
+    padding: 15px 45px;
 
     background-color: transparent;
     z-index: 2;
@@ -46,6 +66,9 @@ p{
     font-size: var(--platformfontsize);
     color: var(--platformcolor);
 
+    text-align: center;
+    line-height: 1.8;
+    overflow-wrap: break-word;
 }
 
 .checkpoint {
@@ -56,35 +79,12 @@ p{
     color: red;
 }
 
-body {
-margin: 0;
-overflow: hidden;
-    }
-
-.story-level {
-    min-height: 2000px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 50px;
-    padding: 80px;
-}
-
 #back-home {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 50px;
 }
-
-
-@media (min-width: 480px) {
-    .platform {
-        padding: 15px;
-    }
-}
-
 
 #account-bar {
     position: fixed;
@@ -105,4 +105,55 @@ overflow: hidden;
     font-size: 16px;
     padding: 10px 18px;
     cursor: pointer;
+}
+
+.storio-score-panel {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10000;
+    background-color: #eeeeee;
+    color: #171515;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .story-level {
+        padding: 90px 15px 60px;
+    }
+
+    .platform {
+        padding: 15px 20px;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    p {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}
+
+.game-title {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 85px auto 30px;
+    padding: 10px 20px;
+
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 42px;
+    font-weight: bold;
+    color: #1a1a1a;
+
+    box-sizing: border-box;
+    z-index: 10;
 }

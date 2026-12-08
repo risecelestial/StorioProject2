@@ -15,26 +15,61 @@
             right: 10px;
             z-index: 10000;
         }
+        #story-heading {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10000;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+#story-heading h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+#story-score-value {
+    color: #4b83e8;
+    font-size: 17px;
+    margin-left: 10px;
+}
     </style>
 </head>
 <!-- <div id="overlay"></div> -->
 
 <body>
-<div class="story-controls">
 
-    <a href="Home.html">
-        <button type="button">Back Home</button>
-    </a>
+<body>
 
-    <button type="button" id="reset-story" onclick="resetStory()">
-    Reset Story
-</button>
+    <div id="account-bar">
 
-    <a href="Welcome.html" id="logout-button">
-        <button type="button">Logout</button>
-    </a>
+        <div id="story-heading">
+            <h1>
+                Alice in Wonderland
+                <span id="story-score-value">Score: 0</span>
+            </h1>
+        </div>
 
-</div>
+        <div class="story-controls">
+            <a href="Home.html">
+                <button type="button">Back Home</button>
+            </a>
+
+            <button type="button" id="reset-story" onclick="resetStory()">
+                Reset Story
+            </button>
+
+            <a href="Welcome.html" id="logout-button">
+                <button type="button">Logout</button>
+            </a>
+        </div>
+
+    </div>
+
+    <section id="Chapter1">
+
     
     <section id="Chapter1">
 

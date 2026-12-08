@@ -11,6 +11,31 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+ .storio-header {
+    position: relative;
+    z-index: 1000;
+    text-align: center;
+    margin: 0 auto 60px;
+    padding: 25px 10px;
+    background-color: #eeeeee;
+}
+
+.storio-header h1 {
+    font-size: 110px;
+    font-weight: 900;
+    letter-spacing: 18px;
+    color: #4b83e8;
+    margin: 0;
+    text-shadow: 4px 5px 6px rgba(0, 0, 0, 0.2);
+}
+
+.storio-header p {
+    font-size: 22px;
+    color: #606060;
+    margin-top: 5px;
+    letter-spacing: 4px;
+}
+
         #account-bar {
             display: flex;
             justify-content: flex-end;
@@ -111,7 +136,15 @@
         <a href="Welcome.html" id="logout-button">Log Out</a>
     </div>
 
-    <main>
+    <main style="padding-top: 380px;">
+
+        <!-- BIG STORIO TITLE -->
+        <header class="storio-header">
+            <h1>STORIO</h1>
+            <p>Your Story. Your Adventure.</p>
+        </header>
+
+
 
         <!-- WELCOME SECTION -->
         <section id="home">
@@ -273,87 +306,138 @@
     <script src="script/main.js"></script>
 
 
-    <!-- SCORES AND COMPLETED STORIES -->
-    <script>
-        function getSavedScores() {
-            try {
-                return JSON.parse(
-                    localStorage.getItem("storio_scores")
-                ) || {};
-            } catch (error) {
-                return {};
+<!-- SCORES AND COMPLETED STORIES -->
+<script>
+
+    // Get the currently logged-in username
+    function getCurrentUsername() {
+        return localStorage.getItem("storio_user") ||
+               localStorage.getItem("storioCurrentUser") ||
+               "Guest";
+    }
+
+    // Use the same storage key as movement.js
+    function getScoreStorageKey() {
+        return `storioScores:${getCurrentUsername()}`;
+    }
+
+    function getSavedScores() {
+        try {
+            const scores = JSON.parse(
+                localStorage.getItem(getScoreStorageKey()) || "{}"
+            );
+
+            return {
+                alice: Number(
+                    scores.alice ?? scores["aliceinwonderland.html"]
+                ) || 0,
+
+                pinocchio: Number(
+                    scores.pinocchio ?? scores["pinocchio.html"]
+                ) || 0,
+
+                mermaid: Number(
+                    scores.mermaid ?? scores["littlemermaid.html"]
+                ) || 0
+            };
+
+        } catch (error) {
+            console.error("Unable to retrieve scores.", error);
+
+            return {
+                alice: 0,
+                pinocchio: 0,
+                mermaid: 0
+            };
+        }
+    }
+
+    function getCompletedStories() {
+        try {
+            return JSON.parse(
+                localStorage.getItem("storio_completed") || "[]"
+            );
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function updateStoryScores() {
+
+        const scores = getSavedScores();
+        const completed = getCompletedStories();
+
+        // Individual story scores
+        document.getElementById("alice-score").textContent =
+            scores.alice;
+
+        document.getElementById("pinocchio-score").textContent =
+            scores.pinocchio;
+
+        document.getElementById("mermaid-score").textContent =
+            scores.mermaid;
+
+        // Calculate total score
+        const totalScore =
+            scores.alice +
+            scores.pinocchio +
+            scores.mermaid;
+
+        document.getElementById("total-score-value").textContent =
+            totalScore;
+
+        // Completed stories
+        document.getElementById("alice-completed").textContent =
+            completed.includes("alice") ? "✓ Completed" : "";
+
+        document.getElementById("pinocchio-completed").textContent =
+            completed.includes("pinocchio") ? "✓ Completed" : "";
+
+        document.getElementById("mermaid-completed").textContent =
+            completed.includes("mermaid") ? "✓ Completed" : "";
+    }
+
+    // Reset scores for the current user only
+    document.getElementById("reset-scores").addEventListener(
+        "click",
+        function() {
+
+            const confirmReset = confirm(
+                "Are you sure you want to reset all your story scores?"
+            );
+
+            if (confirmReset) {
+
+                localStorage.removeItem(getScoreStorageKey());
+
+                localStorage.removeItem("storio_completed");
+
+                updateStoryScores();
+
+                alert("Your story scores have been reset!");
             }
         }
+    );
 
-        function getCompletedStories() {
-            try {
-                return JSON.parse(
-                    localStorage.getItem("storio_completed")
-                ) || [];
-            } catch (error) {
-                return [];
-            }
+    // Log out without deleting saved scores
+    document.getElementById("logout-button").addEventListener(
+        "click",
+        function() {
+
+            localStorage.removeItem("storio_user");
+            localStorage.removeItem("storioCurrentUser");
+
         }
+    );
 
-        function updateStoryScores() {
+    // Refresh scores when Home opens
+    updateStoryScores();
 
-            const scores = getSavedScores();
-            const completed = getCompletedStories();
+    // Refresh if scores change in another open tab
+    window.addEventListener("storage", updateStoryScores);
 
-            const aliceScore = Number(scores.alice || 0);
-            const pinocchioScore = Number(scores.pinocchio || 0);
-            const mermaidScore = Number(scores.mermaid || 0);
-
-            document.getElementById("alice-score").textContent =
-                aliceScore;
-
-            document.getElementById("pinocchio-score").textContent =
-                pinocchioScore;
-
-            document.getElementById("mermaid-score").textContent =
-                mermaidScore;
-
-            document.getElementById("total-score-value").textContent =
-                aliceScore + pinocchioScore + mermaidScore;
-
-            document.getElementById("alice-completed").textContent =
-                completed.includes("alice") ? "✓ Completed" : "";
-
-            document.getElementById("pinocchio-completed").textContent =
-                completed.includes("pinocchio") ? "✓ Completed" : "";
-
-            document.getElementById("mermaid-completed").textContent =
-                completed.includes("mermaid") ? "✓ Completed" : "";
-        }
-
-        document.getElementById("reset-scores").addEventListener(
-            "click",
-            function () {
-
-                const confirmReset = confirm(
-                    "Are you sure you want to reset all story scores and completed stories?"
-                );
-
-                if (confirmReset) {
-                    localStorage.removeItem("storio_scores");
-                    localStorage.removeItem("storio_completed");
-
-                    updateStoryScores();
-
-                    alert("Your story scores have been reset!");
-                }
-            }
-        );
-
-        document.getElementById("logout-button").addEventListener(
-            "click",
-            function () {
-                localStorage.removeItem("storio_user");
-            }
-        );
-
-        updateStoryScores();
-    </script>
-
+</script>
 </body>
 </html>
+
+    

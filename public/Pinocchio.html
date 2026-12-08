@@ -7,6 +7,7 @@
     <title>Pinocchio - Storio</title>
     <link rel="stylesheet" href="style.css">
 
+    
     <style>
         .story-level {
             min-height: 3000px;
@@ -59,10 +60,42 @@
             right: 10px;
             z-index: 10000;
         }
+
+        #story-heading {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 10000;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+#story-heading h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+#story-score-value {
+    color: #4b83e8;
+    font-size: 17px;
+    margin-left: 10px;
+}
     </style>
 </head>
 
 <body>
+
+
+   
+<div id="account-bar">
+
+    <div id="story-heading">
+        <h1>
+            Pinocchio
+            <span id="story-score-value">Score: 0</span>
+        </h1>
+    </div>
 
     <div class="story-controls">
 
@@ -74,16 +107,16 @@
             Reset Story
         </button>
 
-        <button type="button"
-            onclick="localStorage.removeItem('currentPlayer'); window.location.href='Welcome.html';">
-            Logout
-        </button>
+        <a href="Welcome.html" id="logout-button">
+            <button type="button">Logout</button>
+        </a>
 
     </div>
 
-    <h1 style="text-align:center;">
-        Pinocchio
-    </h1>
+</div>
+
+    
+    
 
     <section id="Chapter1">
 
